@@ -12,7 +12,6 @@ import logger
 import os
 from dotenv import load_dotenv, find_dotenv
 
-print(f"Env location: {find_dotenv()}")
 load_dotenv() #Load environment variables from .env file, this is in .gitignore to avoid exposing sensitive information like API keys or credentials in version control.
 
 def require(name: str) -> str:
@@ -42,5 +41,10 @@ print(f"Response Code: {response.status_code} - {response_codes.get(response.sta
 print(response.text)
 
 print(f"\n JSON Format: \n {response.json()}")
+
+"""
+API Testing seems to work! If you are using this yourself, make sure to set your own CHESS_USERNAME and CHESS_CONTACT_EMAIL in the .env file.
+
+"""
 
     
