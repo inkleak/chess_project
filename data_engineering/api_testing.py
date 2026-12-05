@@ -38,13 +38,25 @@ response_codes = {
 response = requests.get(f"https://api.chess.com/pub/player/{USERNAME}", headers=headers)
 
 print(f"Response Code: {response.status_code} - {response_codes.get(response.status_code, 'Unknown Status Code\n')}")
-print(response.text)
 
-print(f"\n JSON Format: \n {response.json()}")
+print(f"API Response: {response.text}\n")
 
 """
 API Testing seems to work! If you are using this yourself, make sure to set your own CHESS_USERNAME and CHESS_CONTACT_EMAIL in the .env file.
+Now, I'm going to test the schema of the Archive games
 
 """
+print("*"*40)
+print("\nArchive Games API Response:")
+archive_response = requests.get(f"https://api.chess.com/pub/player/{USERNAME}/games/archives", headers=headers)
+print(f"JSON Response: {archive_response.json()}") # Dict type variable
 
-    
+# Need to parse out Month-Year combinations for Engineering pipeline to avoid reprocessing of data.
+
+"""
+Example PGN data from the API response. Will flatten data at some point in ingestion.py module.
+"""
+print("*"*40 +"\n")
+pgn_reponse = requests.get(f"https://api.chess.com/pub/player/{USERNAME}/games/2026/12", headers=headers)
+print(f"PGN Response: {pgn_reponse.json()}") # Dict type variable
+print("*"*40 + "\n")
